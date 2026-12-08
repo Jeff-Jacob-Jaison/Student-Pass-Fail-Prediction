@@ -31,6 +31,20 @@ export default function LandingPage({ onRunPredictions }) {
           >
             DATA
           </button>
+
+          {infoTab === 'model' && (
+            <div className="min-info-box">
+              <strong>HistGradientBoostingClassifier</strong> — 85.35% accuracy,
+              0.773 macro F1, 0.896 CV ROC-AUC.
+            </div>
+          )}
+
+          {infoTab === 'data' && (
+            <div className="min-info-box">
+              <strong>100,000 students</strong> — 80/20 stratified split,
+              leakage columns removed, 36 pre-exam features.
+            </div>
+          )}
         </div>
       </header>
 
@@ -175,20 +189,6 @@ export default function LandingPage({ onRunPredictions }) {
               <span className="min-cta-arrow">→</span>
             </button>
           </div>
-
-          {infoTab === 'model' && (
-            <div className="min-info-box">
-              <strong>HistGradientBoostingClassifier</strong> — 85.35% accuracy,
-              0.773 macro F1, 0.896 CV ROC-AUC.
-            </div>
-          )}
-
-          {infoTab === 'data' && (
-            <div className="min-info-box">
-              <strong>100,000 students</strong> — 80/20 stratified split,
-              leakage columns removed, 36 pre-exam features.
-            </div>
-          )}
         </div>
       </main>
 
