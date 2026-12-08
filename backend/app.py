@@ -76,11 +76,13 @@ class PredictionResponse(BaseModel):
 
 
 @app.get("/health")
+@app.get("/api/health")
 def health_check() -> dict[str, str]:
     return {"status": "ok"}
 
 
 @app.post("/predict", response_model=PredictionResponse)
+@app.post("/api/predict", response_model=PredictionResponse)
 def predict(student: StudentFeatures) -> PredictionResponse:
     input_df = pd.DataFrame([student.model_dump()])
     pred_class = int(model.predict(input_df)[0])
