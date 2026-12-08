@@ -20,7 +20,7 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_PATH = BASE_DIR / "student_exam_performance_100k.csv"
-MODEL_PATH = BASE_DIR / "student_pass_fail_model.pkl"
+MODEL_PATH = BASE_DIR / "backend" / "student_pass_fail_model.pkl"
 
 LEAKAGE_COLUMNS = [
     "student_id",

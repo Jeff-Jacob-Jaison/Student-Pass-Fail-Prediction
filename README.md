@@ -22,32 +22,24 @@ Trained on **100,000 student records** with strict data-leakage prevention, serv
 ## Project Structure
 
 ```text
-Student/
-├── app.py                                # FastAPI backend (/health, /predict)
-├── train.py                              # Model benchmarking, training & export script
-├── Student.ipynb                         # Exploratory notebook & experiments (Colab)
-├── requirements.txt                      # Python dependencies
-├── student_pass_fail_model.pkl           # Serialized scikit-learn Pipeline
-├── student_exam_performance_100k.csv     # 100k-row training dataset
+Student-Pass-Fail-Prediction/
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── vite.config.js
+│   └── index.html
+├── backend/
+│   ├── app.py
+│   ├── requirements.txt
+│   └── student_pass_fail_model.pkl
+├── Student.ipynb
+├── train.py
+├── student_exam_performance_100k.csv
 ├── student_performance_prediction_40k.csv
-├── Student_ML_Project_Documentation.pdf  # Detailed project documentation
-└── frontend/                             # React + Vite frontend
-    ├── index.html
-    ├── package.json
-    ├── public/
-    │   └── favicon.svg
-    └── src/
-        ├── App.jsx                       # Main app & Bento prediction workspace
-        ├── App.css
-        ├── api/
-        │   └── predict.js                # FastAPI client with demo fallback
-        ├── components/
-        │   ├── FeatureField.jsx          # Memoized slider / select / toggle field
-        │   ├── LandingPage.jsx           # Landing page
-        │   ├── LandingPage.css
-        │   └── PredictionPanel.jsx       # Sticky Prediction Hero & Key Factors tiles
-        └── data/
-            └── featureSchema.js          # 36-feature schema, defaults & presets
+├── Student_ML_Project_Documentation.pdf
+└── README.md
 ```
 
 ---
@@ -72,6 +64,7 @@ cd Student-Pass-Fail-Prediction
 ### 2. Run the FastAPI Backend
 
 ```bash
+cd backend
 pip install -r requirements.txt
 uvicorn app:app --reload --port 8000
 ```
@@ -96,7 +89,7 @@ Open `http://localhost:5173` in your browser.
 python train.py
 ```
 
-This benchmarks all candidate pipelines, prints evaluation metrics, and exports `student_pass_fail_model.pkl`.
+This benchmarks all candidate pipelines, prints evaluation metrics, and exports `backend/student_pass_fail_model.pkl`.
 
 ---
 
